@@ -145,6 +145,23 @@ export default function ActivityForm({
               placeholder="00/00/0000"
             />
           </div>
+          {!hideFuelFields && (
+            <div>
+              <InputField
+                loading={!canRender}
+                label="Combustível"
+                name="fuelType"
+                variant="combo"
+                value={record?.fuelType}
+                tabIndex={4}
+                required
+                options={[
+                  { label: "Etanol", value: "Etanol" },
+                  { label: "Gasolina", value: "Gasolina" },
+                ]}
+              />
+            </div>
+          )}
           <div className="flex flex-row gap-5">
             {!hideFuelFields && (
               <InputField
@@ -152,7 +169,7 @@ export default function ActivityForm({
                 label="Km total"
                 name="totalKM"
                 variant="number"
-                tabIndex={4}
+                tabIndex={5}
                 placeholder="000000"
                 value={record?.totalkm}
                 required
@@ -165,7 +182,7 @@ export default function ActivityForm({
               label="Total pago"
               name="totalValue"
               variant="number"
-              tabIndex={5}
+              tabIndex={6}
               value={record?.totalPaid}
               required
               placeholder="R$ 0,00"
@@ -181,7 +198,7 @@ export default function ActivityForm({
                 name="volume"
                 variant="number"
                 value={record?.totalVolume}
-                tabIndex={6}
+                tabIndex={7}
                 required
                 placeholder="0,00"
                 min="1"
@@ -195,7 +212,7 @@ export default function ActivityForm({
                 name="fill"
                 variant="combo"
                 value={record?.fill}
-                tabIndex={7}
+                tabIndex={8}
                 required
                 options={[
                   { label: "Sim", value: "true" },

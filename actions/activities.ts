@@ -72,6 +72,19 @@ export async function createOrUpdateActivity(formData: FormData): Promise<{
   const totalValue = formData.get("totalValue") as string;
   const volume = formData.get("volume") as string;
   const fill = formData.get("fill") as string;
+  const fuelType = formData.get("fuelType") as string;
+
+  if (
+    !isExclude &&
+    type === "Reabastecimento" &&
+    fuelType !== "Etanol" &&
+    fuelType !== "Gasolina"
+  ) {
+    return {
+      success: false,
+      error: "Informe o combustível (Etanol ou Gasolina)!",
+    };
+  }
 
   try {
     const body = {
@@ -83,6 +96,7 @@ export async function createOrUpdateActivity(formData: FormData): Promise<{
       totalPaid: totalValue,
       totalVolume: volume,
       fill: fill,
+      fuelType: type === "Reabastecimento" ? fuelType : "",
     };
 
     if (id) {

@@ -51,6 +51,7 @@ export function ActivityList({ items }: { items: RecordModel[] }) {
               KMPerLitres={a.KMPerLitres}
               liters={a.totalVolume}
               fill={a.fill}
+              fuelType={a.fuelType}
               valuePerLiters={
                 (a.totalPaid as number) / (a.totalVolume as number)
               }

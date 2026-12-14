@@ -15,6 +15,7 @@ interface ActivityItemProps {
   liters?: number;
   valuePerLiters?: number;
   fill: boolean;
+  fuelType?: string;
   onClick?: (id: string) => void;
   isLast: boolean;
 }
@@ -31,6 +32,7 @@ export function Activity(props: ActivityItemProps) {
     liters,
     valuePerLiters,
     fill,
+    fuelType,
     onClick = () => {},
     isLast,
   } = props;
@@ -86,7 +88,10 @@ export function Activity(props: ActivityItemProps) {
                   <div>{formatNumber(KMPerLitres, 1)} Km/L</div>
                 </div>
                 <div className="flex flex-row justify-between w-full">
-                  <div>{formatNumber(liters, 1)} L</div>
+                  <div>
+                    {formatNumber(liters, 1)} L
+                    {fuelType ? ` • ${fuelType}` : ""}
+                  </div>
                   <div>R$ {formatNumber(valuePerLiters, 2)} / L</div>
                 </div>
               </>

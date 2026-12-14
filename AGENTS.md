@@ -1,5 +1,8 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Car Manager
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Projeto Web utilizado para gestão de gastos pessoais com os veículos.
+
+## Arquitetura
+
+- Está usando NextJS usando SSR como FrontEnd e BackEnd.
+- A camada de persistencia de dados utiliza o Pocketbase.
