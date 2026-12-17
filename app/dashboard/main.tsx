@@ -10,7 +10,7 @@ export default function DashboardMain({
 }: {
   children: ReactNode | ReactNode[];
 }) {
-  const [dateFilter, setDateFilter] = useCookie("date_filter", "this_month");
+  const [dateFilter, setDateFilter] = useCookie("date_filter", "this_semester");
 
   return (
     <div>

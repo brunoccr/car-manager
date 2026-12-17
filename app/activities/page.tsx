@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 
 export default async function ActivitiesPage() {
   const dateFilter =
-    (await cookies()).get("date_filter")?.value || "this_month";
+    (await cookies()).get("date_filter")?.value || "this_semester";
   const carFilter = (await cookies()).get("car_filter")?.value || "all";
 
   return (
